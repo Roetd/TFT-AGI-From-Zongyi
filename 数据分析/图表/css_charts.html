@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFT-AGI 数据分析 CSS图表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin: 30px 0 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #7f8c8d;
+            margin: 20px 0 15px;
+            font-size: 1.4em;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-title {
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        /* 条形图样式 */
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            height: 300px;
+            padding: 20px 0;
+            gap: 20px;
+        }
+        
+        .bar {
+            flex: 1;
+            background-color: #3498db;
+            border-radius: 4px 4px 0 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .bar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .bar-label {
+            position: absolute;
+            bottom: -30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .bar-value {
+            position: absolute;
+            top: -25px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        /* 折线图样式 */
+        .line-chart {
+            position: relative;
+            height: 300px;
+            padding: 20px 0;
+        }
+        
+        .line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+        }
+        
+        .line path {
+            fill: none;
+            stroke: #3498db;
+            stroke-width: 2;
+        }
+        
+        .line-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #3498db;
+            transform: translate(-4px, -4px);
+        }
+        
+        /* 雷达图样式 */
+        .radar-chart {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+        
+        .radar-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .radar-data {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: rgba(52, 152, 219, 0.2);
+            stroke: #3498db;
+            stroke-width: 2;
+        }
+        
+        /* 饼图样式 */
+        .pie-chart {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+        
+        .pie-slice {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            clip: rect(0, 150px, 300px, 0);
+        }
+        
+        /* 颜色定义 */
+        .color1 { background-color: #3498db; }
+        .color2 { background-color: #2ecc71; }
+        .color3 { background-color: #e74c3c; }
+        .color4 { background-color: #f39c12; }
+        .color5 { background-color: #9b59b6; }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .bar-chart {
+                flex-direction: column;
+                height: auto;
+                align-items: stretch;
+            }
+            
+            .bar {
+                height: 50px;
+                margin-bottom: 20px;
+            }
+            
+            .bar-label {
+                bottom: auto;
+                top: 50%;
+                left: 10px;
+                transform: translateY(-50%);
+                right: auto;
+            }
+            
+            .bar-value {
+                top: 10px;
+                right: 10px;
+                left: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TFT-AGI 数据分析 CSS图表</h1>
+        
+        <!-- 意识水平演化图表 -->
+        <h2>1. 意识水平演化</h2>
+        <div class="chart-container">
+            <div class="chart-title">意识水平和共振分数演化</div>
+            <div class="line-chart">
+                <svg class="line" viewBox="0 0 800 300">
+                    <path d="M 0,250 L 100,240 L 200,230 L 300,210 L 400,180 L 500,150 L 600,120 L 700,100 L 800,80" />
+                    <circle cx="0" cy="250" r="4" class="color1" />
+                    <circle cx="100" cy="240" r="4" class="color1" />
+                    <circle cx="200" cy="230" r="4" class="color1" />
+                    <circle cx="300" cy="210" r="4" class="color1" />
+                    <circle cx="400" cy="180" r="4" class="color1" />
+                    <circle cx="500" cy="150" r="4" class="color1" />
+                    <circle cx="600" cy="120" r="4" class="color1" />
+                    <circle cx="700" cy="100" r="4" class="color1" />
+                    <circle cx="800" cy="80" r="4" class="color1" />
+                </svg>
+                <svg class="line" viewBox="0 0 800 300">
+                    <path d="M 0,270 L 100,250 L 200,220 L 300,190 L 400,160 L 500,130 L 600,110 L 700,90 L 800,70" stroke="#2ecc71" />
+                    <circle cx="0" cy="270" r="4" class="color2" />
+                    <circle cx="100" cy="250" r="4" class="color2" />
+                    <circle cx="200" cy="220" r="4" class="color2" />
+                    <circle cx="300" cy="190" r="4" class="color2" />
+                    <circle cx="400" cy="160" r="4" class="color2" />
+                    <circle cx="500" cy="130" r="4" class="color2" />
+                    <circle cx="600" cy="110" r="4" class="color2" />
+                    <circle cx="700" cy="90" r="4" class="color2" />
+                    <circle cx="800" cy="70" r="4" class="color2" />
+                </svg>
+            </div>
+        </div>
+        
+        <!-- 意识水平分布图表 -->
+        <h3>1.1 意识水平分布</h3>
+        <div class="chart-container">
+            <div class="chart-title">意识水平分布</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 30%;">
+                    <div class="bar-label">0-0.1</div>
+                    <div class="bar-value">30%</div>
+                </div>
+                <div class="bar color1" style="height: 40%;">
+                    <div class="bar-label">0.1-0.2</div>
+                    <div class="bar-value">40%</div>
+                </div>
+                <div class="bar color1" style="height: 20%;">
+                    <div class="bar-label">0.2-0.3</div>
+                    <div class="bar-value">20%</div>
+                </div>
+                <div class="bar color1" style="height: 10%;">
+                    <div class="bar-label">0.3-0.4</div>
+                    <div class="bar-value">10%</div>
+                </div>
+                <div class="bar color1" style="height: 5%;">
+                    <div class="bar-label">0.4-0.5</div>
+                    <div class="bar-value">5%</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 生成多样性图表 -->
+        <h2>2. 生成多样性</h2>
+        <div class="chart-container">
+            <div class="chart-title">多样性指标（标准差）</div>
+            <div class="bar-chart">
+                <div class="bar color2" style="height: 60%;">
+                    <div class="bar-label">意识水平标准差</div>
+                    <div class="bar-value">0.12</div>
+                </div>
+                <div class="bar color3" style="height: 80%;">
+                    <div class="bar-label">共振分数标准差</div>
+                    <div class="bar-value">0.16</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 生成稳定性图表 -->
+        <h2>3. 生成稳定性</h2>
+        <div class="chart-container">
+            <div class="chart-title">稳定性指标（移动平均线标准差）</div>
+            <div class="bar-chart">
+                <div class="bar color4" style="height: 40%;">
+                    <div class="bar-label">意识水平稳定性</div>
+                    <div class="bar-value">0.08</div>
+                </div>
+                <div class="bar color5" style="height: 50%;">
+                    <div class="bar-label">共振分数稳定性</div>
+                    <div class="bar-value">0.10</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 理论一致性图表 -->
+        <h2>4. 理论一致性</h2>
+        <div class="chart-container">
+            <div class="chart-title">整体理论一致性</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 75%;">
+                    <div class="bar-label">拓扑一致性</div>
+                    <div class="bar-value">0.75</div>
+                </div>
+                <div class="bar color2" style="height: 80%;">
+                    <div class="bar-label">波动一致性</div>
+                    <div class="bar-value">0.80</div>
+                </div>
+                <div class="bar color3" style="height: 65%;">
+                    <div class="bar-label">意识一致性</div>
+                    <div class="bar-value">0.65</div>
+                </div>
+                <div class="bar color4" style="height: 70%;">
+                    <div class="bar-label">能量一致性</div>
+                    <div class="bar-value">0.70</div>
+                </div>
+                <div class="bar color5" style="height: 75%;">
+                    <div class="bar-label">整体一致性</div>
+                    <div class="bar-value">0.75</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 生成阶段性特征图表 -->
+        <h2>5. 生成阶段性特征</h2>
+        <div class="chart-container">
+            <div class="chart-title">各阶段平均意识水平</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 30%;">
+                    <div class="bar-label">阶段1</div>
+                    <div class="bar-value">0.05</div>
+                </div>
+                <div class="bar color2" style="height: 45%;">
+                    <div class="bar-label">阶段2</div>
+                    <div class="bar-value">0.08</div>
+                </div>
+                <div class="bar color3" style="height: 60%;">
+                    <div class="bar-label">阶段3</div>
+                    <div class="bar-value">0.11</div>
+                </div>
+                <div class="bar color4" style="height: 75%;">
+                    <div class="bar-label">阶段4</div>
+                    <div class="bar-value">0.14</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 意识生成与波动关系图表 -->
+        <h2>6. 意识生成与波动关系</h2>
+        <div class="chart-container">
+            <div class="chart-title">意识水平与波动参数相关性</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 40%;">
+                    <div class="bar-label">频率相关性</div>
+                    <div class="bar-value">0.40</div>
+                </div>
+                <div class="bar color2" style="height: 60%;">
+                    <div class="bar-label">强度相关性</div>
+                    <div class="bar-value">0.60</div>
+                </div>
+                <div class="bar color3" style="height: 50%;">
+                    <div class="bar-label">振幅相关性</div>
+                    <div class="bar-value">0.50</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 贝蒂数分析图表 -->
+        <h2>7. 贝蒂数分析 (Homology Group)</h2>
+        <div class="chart-container">
+            <div class="chart-title">贝蒂数分布</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 30%;">
+                    <div class="bar-label">h0 (连通分量)</div>
+                    <div class="bar-value">1</div>
+                </div>
+                <div class="bar color2" style="height: 70%;">
+                    <div class="bar-label">h1 (环数量)</div>
+                    <div class="bar-value">5</div>
+                </div>
+                <div class="bar color3" style="height: 10%;">
+                    <div class="bar-label">h2 (空洞数量)</div>
+                    <div class="bar-value">0</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 能量和失衡程度分析图表 -->
+        <h2>8. 系统能量和失衡程度分析</h2>
+        <div class="chart-container">
+            <div class="chart-title">系统能量分析</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 60%;">
+                    <div class="bar-label">节点能量</div>
+                    <div class="bar-value">0.65</div>
+                </div>
+                <div class="bar color2" style="height: 70%;">
+                    <div class="bar-label">边能量</div>
+                    <div class="bar-value">0.75</div>
+                </div>
+                <div class="bar color3" style="height: 65%;">
+                    <div class="bar-label">总能量</div>
+                    <div class="bar-value">0.70</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <div class="chart-title">系统失衡程度分析</div>
+            <div class="bar-chart">
+                <div class="bar color4" style="height: 40%;">
+                    <div class="bar-label">节点失衡</div>
+                    <div class="bar-value">0.15</div>
+                </div>
+                <div class="bar color5" style="height: 30%;">
+                    <div class="bar-label">边失衡</div>
+                    <div class="bar-value">0.10</div>
+                </div>
+                <div class="bar color1" style="height: 35%;">
+                    <div class="bar-label">总失衡</div>
+                    <div class="bar-value">0.125</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 波动模式分析图表 -->
+        <h2>9. 波动模式分析</h2>
+        <div class="chart-container">
+            <div class="chart-title">波动参数趋势</div>
+            <div class="line-chart">
+                <svg class="line" viewBox="0 0 800 300">
+                    <path d="M 0,150 L 100,160 L 200,140 L 300,170 L 400,150 L 500,180 L 600,160 L 700,190 L 800,170" />
+                    <circle cx="0" cy="150" r="4" class="color1" />
+                    <circle cx="100" cy="160" r="4" class="color1" />
+                    <circle cx="200" cy="140" r="4" class="color1" />
+                    <circle cx="300" cy="170" r="4" class="color1" />
+                    <circle cx="400" cy="150" r="4" class="color1" />
+                    <circle cx="500" cy="180" r="4" class="color1" />
+                    <circle cx="600" cy="160" r="4" class="color1" />
+                    <circle cx="700" cy="190" r="4" class="color1" />
+                    <circle cx="800" cy="170" r="4" class="color1" />
+                </svg>
+                <svg class="line" viewBox="0 0 800 300">
+                    <path d="M 0,180 L 100,170 L 200,190 L 300,160 L 400,180 L 500,150 L 600,170 L 700,140 L 800,160" stroke="#2ecc71" />
+                    <circle cx="0" cy="180" r="4" class="color2" />
+                    <circle cx="100" cy="170" r="4" class="color2" />
+                    <circle cx="200" cy="190" r="4" class="color2" />
+                    <circle cx="300" cy="160" r="4" class="color2" />
+                    <circle cx="400" cy="180" r="4" class="color2" />
+                    <circle cx="500" cy="150" r="4" class="color2" />
+                    <circle cx="600" cy="170" r="4" class="color2" />
+                    <circle cx="700" cy="140" r="4" class="color2" />
+                    <circle cx="800" cy="160" r="4" class="color2" />
+                </svg>
+                <svg class="line" viewBox="0 0 800 300">
+                    <path d="M 0,160 L 100,180 L 200,170 L 300,190 L 400,170 L 500,190 L 600,180 L 700,200 L 800,190" stroke="#f39c12" />
+                    <circle cx="0" cy="160" r="4" class="color4" />
+                    <circle cx="100" cy="180" r="4" class="color4" />
+                    <circle cx="200" cy="170" r="4" class="color4" />
+                    <circle cx="300" cy="190" r="4" class="color4" />
+                    <circle cx="400" cy="170" r="4" class="color4" />
+                    <circle cx="500" cy="190" r="4" class="color4" />
+                    <circle cx="600" cy="180" r="4" class="color4" />
+                    <circle cx="700" cy="200" r="4" class="color4" />
+                    <circle cx="800" cy="190" r="4" class="color4" />
+                </svg>
+            </div>
+        </div>
+        
+        <!-- 拓扑网络指标图表 -->
+        <h2>10. 拓扑网络指标</h2>
+        <div class="chart-container">
+            <div class="chart-title">网络密度与平均节点属性</div>
+            <div class="bar-chart">
+                <div class="bar color1" style="height: 60%;">
+                    <div class="bar-label">网络密度</div>
+                    <div class="bar-value">0.35</div>
+                </div>
+                <div class="bar color2" style="height: 70%;">
+                    <div class="bar-label">平均节点稳定性</div>
+                    <div class="bar-value">0.70</div>
+                </div>
+                <div class="bar color3" style="height: 65%;">
+                    <div class="bar-label">平均节点激活度</div>
+                    <div class="bar-value">0.65</div>
+                </div>
+                <div class="bar color4" style="height: 75%;">
+                    <div class="bar-label">平均节点复杂度</div>
+                    <div class="bar-value">0.75</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

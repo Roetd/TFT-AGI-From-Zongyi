@@ -1,0 +1,2 @@
+node_count,edge_count,avg_node_stability,avg_node_activation,avg_node_complexity,avg_edge_weight,avg_edge_strength,network_density,node_type_distribution,betti_numbers
+50,200,0.505078285271619,0.3278057032414538,0.46382985961434015,0.5531163980158817,0.472003432956761,0.16326530612244897,"{'emotion': 20, 'concept': 15, 'memory': 15}","{'h0': 1, 'h1': 151, 'h2': 0}"
